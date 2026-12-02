@@ -183,7 +183,7 @@ window.KITOKO_SERVICES = {
       id: "marley", group: "twists", name: "Marley twist", sizes: false,
       meches: 35,
       variantLabel: "Longueur",
-      variants: [["epaule", "Épaule", 35], ["dos", "Dos", 40], ["bas-fesses", "Bas des fesses", 50]],
+      variants: [["epaule", "Épaule", 40], ["dos", "Dos", 45], ["bas-fesses", "Bas des fesses", 55]],
     },
     {
       id: "twist-naturels", group: "twists", name: "Twist sur cheveux naturels", sizes: false,
