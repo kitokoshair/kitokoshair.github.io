@@ -479,7 +479,7 @@
           if (data.error === "slot_taken") {
             busyCache.clear(); state.time = null;
             const se = $("[data-slot-error]");
-            se.textContent = "Ce créneau vient d'être pris par quelqu'un d'autre. Choisissez une autre heure : vos informations sont conservées.";
+            se.textContent = "Ce créneau vient d'être confirmé pour une autre cliente. Choisissez une autre heure : vos informations sont conservées.";
             se.hidden = false; goTo(2); return;
           }
           throw new Error(data.error);
@@ -521,8 +521,8 @@
   function showDone(payload, data) {
     $("[data-done-title]").textContent = `Merci ${payload.firstName}, votre demande est envoyée`;
     $("[data-done-text]").textContent = DEMO
-      ? "Mode démo : rien n'a été envoyé. Une fois l'agenda connecté, la cliente reçoit un e-mail de récapitulatif et le créneau est bloqué dans l'agenda."
-      : `Le créneau est réservé pour vous. Vous allez recevoir un e-mail de récapitulatif à ${payload.email}, puis une confirmation définitive sous 24 h.`;
+      ? "Mode démo : rien n'a été envoyé. Une fois l'agenda connecté, la cliente reçoit un e-mail de récapitulatif et le créneau est bloqué dès que la coiffeuse confirme."
+      : `Vous allez recevoir un e-mail de récapitulatif à ${payload.email}. Le créneau vous sera réservé dès que la coiffeuse aura confirmé votre demande : vous recevrez sa confirmation sous 24 h.`;
     const rows = [
       ["Référence", data.ref],
       ["Coiffure", payload.service],

@@ -22,7 +22,7 @@ Les clientes choisissent leur coiffure, voient le prix exact et réservent un cr
 - **Soins & lissage** (brushing, lissage temporaire, défrisage, lissage au tanin ou à la kératine) et **Kitoko's Nail** pour les ongles et les soins des pieds.
 - **Prix affiché tout de suite** selon la longueur et la taille des tresses (S, M ou L), avec les suppléments choisis (perles, version bohème, shampoing…).
 - **Réservation en 4 étapes** : coiffure, date et heure, coordonnées, confirmation.
-- **Calendrier toujours à jour** : seuls les créneaux réellement libres sont proposés, **7 jours sur 7, de 9 h à 18 h**.
+- **Calendrier toujours à jour** : seuls les rendez-vous **confirmés par la coiffeuse** (et ses autres occupations dans l'agenda) bloquent un créneau. Les demandes en attente apparaissent en jaune dans son agenda sans bloquer le site ; au moment de confirmer, elle voit les demandes qui se chevauchent et peut les refuser en un clic. Ouvert **7 jours sur 7, de 9 h à 18 h**.
 - **Mèches** : la cliente choisit de venir avec ses mèches ou de les faire fournir par la coiffeuse (sur devis).
 - **Coiffure à domicile** possible au Mans.
 - **Plan d'accès** : la cliente entre son adresse et voit tout de suite son temps de trajet à pied et en voiture, avec le chemin sur la carte (et un lien pour le tram ou le bus).

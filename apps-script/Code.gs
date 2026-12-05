@@ -98,7 +98,9 @@ function getAvailability_(from, to) {
   const hit = cache.get(cacheKey);
   if (hit) return JSON.parse(hit);
 
-  const busy = calendar_().getEvents(start, end).map(function (ev) {
+  // Seuls les rendez-vous confirmés et les autres événements de l'agenda bloquent un créneau.
+  // Les demandes en attente (en jaune) restent visibles dans l'agenda mais ne bloquent rien.
+  const busy = blocking_(calendar_().getEvents(start, end)).map(function (ev) {
     const s = ev.isAllDayEvent() ? ev.getAllDayStartDate() : ev.getStartTime();
     const en = ev.isAllDayEvent() ? ev.getAllDayEndDate() : ev.getEndTime();
     return { start: fmt_(s, "yyyy-MM-dd'T'HH:mm"), end: fmt_(en, "yyyy-MM-dd'T'HH:mm") };
@@ -135,7 +137,8 @@ function book_(d) {
 
   // Le créneau est-il toujours libre ?
   const cal = calendar_();
-  if (cal.getEvents(start, end).length > 0) return { ok: false, error: "slot_taken" };
+  if (blocking_(cal.getEvents(start, end)).length > 0) return { ok: false, error: "slot_taken" };
+  const rivals = pendingOverlaps_(cal, start, end, null).length;
 
   const c = clean_(d);
   const ref = "KH-" + fmt_(start, "yyMMdd") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -159,7 +162,7 @@ function book_(d) {
 
   const cancelUrl = scriptUrl_() + "?action=cancel&id=" + encodeURIComponent(id) + "&t=" + token;
   sendClientReceived_(c, ref, start, end, priceTxt, cancelUrl);
-  sendOwnerNew_(c, ref, start, end, priceTxt, id);
+  sendOwnerNew_(c, ref, start, end, priceTxt, id, rivals);
 
   return { ok: true, ref: ref };
 }
@@ -176,23 +179,39 @@ function adminAction_(p, action) {
   const when = whenText_(ev.getStartTime());
   const verb = action === "confirm" ? "Confirmer" : "Refuser";
 
+  const cal = calendar_();
+  const conflicts = action === "confirm" && status !== "confirmed"
+    ? blocking_(cal.getEvents(ev.getStartTime(), ev.getEndTime())).filter(function (x) { return x.getId() !== ev.getId(); })
+    : [];
+
   // Étape 1 : page de vérification (évite les clics automatiques des filtres anti-spam)
   if (p.go !== "1") {
     const go = scriptUrl_() + "?action=" + action + "&id=" + encodeURIComponent(p.id) + "&key=" + encodeURIComponent(p.key) + "&go=1";
+    const rivals = action === "confirm" ? pendingOverlaps_(cal, ev.getStartTime(), ev.getEndTime(), ev.getId()) : [];
     return page_(verb + " le rendez-vous de " + esc_(name) + " ?",
       "<p>" + esc_(ev.getTitle().replace(/^\S+\s/, "")) + "<br>" + esc_(when) + "</p>" +
       (status !== "pending" ? "<p>Statut actuel : <b>" + statusFr_(status) + "</b>.</p>" : "") +
-      button_(go, verb));
+      (conflicts.length ? "<p style='color:#B3261E'><b>Attention :</b> ce créneau est déjà occupé dans ton agenda (" + esc_(conflicts.map(function (x) { return x.getTitle(); }).join(", ")) + ").</p>" : "") +
+      (rivals.length ? "<p>" + rivals.length + " autre" + (rivals.length > 1 ? "s demandes en attente chevauchent" : " demande en attente chevauche") + " ce créneau. Une fois ce rendez-vous confirmé, elles ne pourront plus être acceptées.</p>" : "") +
+      button_(go + (conflicts.length ? "&force=1" : ""), conflicts.length ? verb + " quand même" : verb));
   }
 
   if (action === "confirm") {
     if (status === "confirmed") return page_("Déjà confirmé", "<p>Ce rendez-vous était déjà confirmé.</p>");
+    if (conflicts.length && p.force !== "1") return page_("Créneau déjà occupé", "<p>Ce créneau est déjà occupé dans ton agenda. Rouvre le lien depuis l'e-mail pour confirmer quand même.</p>");
     ev.setTitle(ev.getTitle().replace(/^⏳\s*/, "✅ "));
     ev.setColor(CalendarApp.EventColor.GREEN);
     ev.setTag("kh_status", "confirmed");
+    clearMonthCache_(ev.getStartTime());
     journalStatus_(ev.getTag("kh_ref"), "confirmed");
     sendClientConfirmed_(ev);
-    return page_("Rendez-vous confirmé", "<p>" + esc_(name) + " vient de recevoir un e-mail de confirmation.</p>");
+    const others = pendingOverlaps_(cal, ev.getStartTime(), ev.getEndTime(), ev.getId());
+    return page_("Rendez-vous confirmé", "<p>" + esc_(name) + " vient de recevoir un e-mail de confirmation. Le créneau est maintenant bloqué sur le site.</p>" +
+      (others.length ? "<p><b>" + others.length + " autre" + (others.length > 1 ? "s demandes en attente chevauchent" : " demande en attente chevauche") + " ce créneau.</b> Pense à les refuser pour prévenir les clientes :</p>" +
+        others.map(function (o) {
+          const url = scriptUrl_() + "?action=decline&id=" + encodeURIComponent(o.getId()) + "&key=" + encodeURIComponent(p.key);
+          return "<p>" + esc_(o.getTitle().replace(/^\S+\s/, "")) + " · " + esc_(whenText_(o.getStartTime())) + "<br>" + button_(url, "Refuser cette demande", true) + "</p>";
+        }).join("") : ""));
   }
 
   // Refus : le créneau est libéré
@@ -257,7 +276,7 @@ function sendClientReceived_(c, ref, start, end, priceTxt, cancelUrl) {
   }
   mail_(c.email, "Votre demande de rendez-vous — " + ref,
     "<p>Bonjour " + esc_(c.firstName) + ",</p>" +
-    "<p>Merci pour votre réservation ! Le créneau est bloqué pour vous. Vous recevrez une confirmation définitive sous 24 h.</p>" +
+    "<p>Merci pour votre demande ! Elle est bien enregistrée. Le créneau vous sera réservé dès que la coiffeuse l'aura confirmé : vous recevrez un e-mail de confirmation sous 24 h.</p>" +
     recapTable_([
       ["Référence", ref], ["Coiffure", c.service], ["Suppléments", c.extras.join(", ") || "Aucun"],
       ["Date", whenText_(start)], ["Durée", "environ " + Math.round((end - start) / 3600000) + " h"], ["Prix", priceTxt],
@@ -269,11 +288,12 @@ function sendClientReceived_(c, ref, start, end, priceTxt, cancelUrl) {
     "<p style='margin-top:24px'>Un empêchement ? Annulez en un clic :</p>" + button_(cancelUrl, "Annuler mon rendez-vous", true));
 }
 
-function sendOwnerNew_(c, ref, start, end, priceTxt, id) {
+function sendOwnerNew_(c, ref, start, end, priceTxt, id, rivals) {
   const base = scriptUrl_() + "?id=" + encodeURIComponent(id) + "&key=" + encodeURIComponent(adminKey_());
   const wa = c.phone.replace(/\D/g, "").replace(/^0/, "33");
   mail_(ownerEmail_(), "🗓️ Nouvelle demande : " + c.firstName + " " + c.lastName + " — " + whenText_(start),
-    "<p>Nouvelle demande de rendez-vous. Elle est déjà bloquée dans l'agenda (en jaune) en attendant ta confirmation.</p>" +
+    "<p>Nouvelle demande de rendez-vous. Elle apparaît en jaune dans ton agenda, mais <b>le créneau reste libre sur le site tant que tu ne l'as pas confirmée</b>.</p>" +
+    (rivals ? "<p style='color:#B3261E'><b>" + rivals + " autre" + (rivals > 1 ? "s demandes en attente" : " demande en attente") + "</b> sur ce créneau : la première que tu confirmes bloque le créneau.</p>" : "") +
     recapTable_([
       ["Cliente", c.firstName + " " + c.lastName], ["Téléphone", c.phone], ["E-mail", c.email],
       ["Coiffure", c.service], ["Suppléments", c.extras.join(", ") || "Aucun"], ["Mèches", c.hairSupply || "—"],
@@ -323,6 +343,12 @@ function clearMonthCache_(date) {
   const ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
   const to = ny + "-" + ("0" + nm).slice(-2) + "-01";
   CacheService.getScriptCache().remove("busy_" + from + "_" + to);
+}
+// Événements qui rendent un créneau indisponible : tout sauf les demandes en attente
+function blocking_(events) { return events.filter(function (ev) { return ev.getTag("kh_status") !== "pending"; }); }
+// Demandes en attente qui chevauchent un créneau (sauf exceptId)
+function pendingOverlaps_(cal, start, end, exceptId) {
+  return cal.getEvents(start, end).filter(function (ev) { return ev.getTag("kh_status") === "pending" && ev.getId() !== exceptId; });
 }
 function findEvent_(id) { try { return id ? calendar_().getEventById(id) : null; } catch (e) { return null; } }
 function adminKey_() {

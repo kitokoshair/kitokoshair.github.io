@@ -35,8 +35,8 @@ const STATUS = { pending: "En attente", confirmed: "Confirmé", declined: "Refus
 /* ═════════════════════════ Installation ═════════════════════════ */
 
 function setupPilotage() {
-  const book = pilBook_();
-  Object.keys(PIL_SHEETS).forEach(pilSheet_);
+  const book = pilBook_(true);
+  Object.keys(PIL_SHEETS).forEach(function (k) { pilSheet_(k); });
   const def = book.getSheetByName("Feuille 1") || book.getSheetByName("Sheet1");
   if (def && book.getSheets().length > 1) book.deleteSheet(def);
   const added = importHistorique_();
@@ -52,10 +52,12 @@ function pilKey_() {
   return k;
 }
 
-function pilBook_() {
+// Le classeur n'est créé que par setupPilotage() ; avant cela, le pilotage reste en sommeil.
+function pilBook_(create) {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty(PIL.SHEET_PROP);
-  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) { console.warn("Classeur introuvable, recréation"); } }
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) { console.warn("Classeur introuvable"); if (!create) return null; } }
+  if (!create) return null;
   const book = SpreadsheetApp.create(PIL.BOOK_NAME);
   book.setSpreadsheetTimeZone(CONFIG.TIMEZONE);
   props.setProperty(PIL.SHEET_PROP, book.getId());
@@ -65,6 +67,7 @@ function pilBook_() {
 function pilSheet_(key) {
   const def = PIL_SHEETS[key];
   const book = pilBook_();
+  if (!book) return null;
   let sh = book.getSheetByName(def.name);
   if (!sh) {
     sh = book.insertSheet(def.name);
@@ -79,7 +82,9 @@ function pilSheet_(key) {
 // Appelé par book_() juste après la création du rendez-vous
 function journalNew_(c, ref, start, duration, evId) {
   try {
-    pilSheet_("resa").appendRow([
+    const sh = pilSheet_("resa");
+    if (!sh) return;
+    sh.appendRow([
       ref, new Date(), fmt_(start, "yyyy-MM-dd"), fmt_(start, "HH:mm"), duration, c.service, c.category || "",
       c.total, c.priceFrom ? "oui" : "", c.extras.join(", "), c.hairSupply, STATUS.pending, new Date(), c.email,
       c.source || "", c.visitor || "", evId,
@@ -91,6 +96,7 @@ function journalStatus_(ref, statusKey) {
   try {
     if (!ref) return;
     const sh = pilSheet_("resa");
+    if (!sh) return;
     const cell = sh.getRange("A:A").createTextFinder(ref).matchEntireCell(true).findNext();
     if (!cell) return;
     sh.getRange(cell.getRow(), R.STATUS + 1, 1, 2).setValues([[STATUS[statusKey], new Date()]]);
@@ -147,7 +153,9 @@ const HIT_EVENTS = ["pageview", "contact_whatsapp", "contact_instagram", "contac
 function recordHit_(d) {
   const s = function (v, max) { return String(v == null ? "" : v).replace(/[\r\n\t]/g, " ").trim().slice(0, max); };
   if (HIT_EVENTS.indexOf(d.e) < 0 || !/^[a-z0-9]{8,40}$/i.test(String(d.v)) || !/^[a-z0-9]{6,40}$/i.test(String(d.s))) return { ok: false };
-  pilSheet_("visites").appendRow([new Date(), s(d.v, 40), s(d.s, 40), d.e, s(d.p, 40), s(d.d, 80), s(d.src, 30), s(d.dev, 20), d.nv ? 1 : 0]);
+  const sh = pilSheet_("visites");
+  if (!sh) return { ok: false };
+  sh.appendRow([new Date(), s(d.v, 40), s(d.s, 40), d.e, s(d.p, 40), s(d.d, 80), s(d.src, 30), s(d.dev, 20), d.nv ? 1 : 0]);
   return { ok: true };
 }
 
@@ -156,6 +164,7 @@ function purgeVisites_() {
   if (cache.get("pil_purged")) return;
   cache.put("pil_purged", "1", 21600);
   const sh = pilSheet_("visites");
+  if (!sh) return;
   const n = sh.getLastRow() - 1;
   if (n < 1) return;
   const limit = Date.now() - PIL.VISIT_RETENTION_DAYS * 86400000;
@@ -203,6 +212,7 @@ function deleteExpense(k, row) {
 
 function getPilotage(k, period) {
   checkKey_(k);
+  if (!pilBook_()) throw new Error("Le tableau de bord n'est pas encore installé (lancer setupPilotage).");
   purgeVisites_();
   const now = new Date();
   const today = parseLocal_(fmt_(now, "yyyy-MM-dd"), "00:00");
