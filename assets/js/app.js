@@ -412,12 +412,27 @@
     $$(".cal__day").forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("aria-label").startsWith(dateLong(ds)) ? "true" : "false"));
     const wrap = $("[data-slots-wrap]"); wrap.hidden = false;
     const dur = duration();
-    $("[data-slots-title]").textContent = `Heure d'arrivée le ${dateLong(ds)} (durée ${dur < 60 ? dur + " min" : Math.floor(dur / 60) + " h" + (dur % 60 ? " " + pad(dur % 60) : "")} environ)`;
-    $("[data-slots]").replaceChildren(...slots.map((t) => {
-      const endMin = toMin(t) + dur;
-      const endTxt = `fin vers ${hhFr(fromMin(endMin % 1440))}${endMin >= 1440 ? " (lendemain)" : ""}`;
-      return chip("slot", t, hhFr(t), endTxt, () => { state.time = t; track("book_date", "", true); $("[data-slot-error]").hidden = true; $("[data-to-step3]").disabled = false; refreshSummary(); }, state.time === t);
-    }));
+    const durTxt = dur < 60 ? dur + " min" : Math.floor(dur / 60) + " h" + (dur % 60 ? " " + pad(dur % 60) : "");
+    $("[data-slots-title]").textContent = `Heure d'arrivée le ${dateLong(ds)}`;
+    const sel = $("[data-slot-select]");
+    sel.replaceChildren(
+      el("option", { value: "", text: slots.length ? "Choisissez votre heure d'arrivée" : "Aucune heure disponible ce jour-là" }),
+      ...slots.map((t) => el("option", { value: t, text: hhFr(t) })),
+    );
+    sel.value = state.time || "";
+    sel.disabled = !slots.length;
+    const hint = () => {
+      $("[data-slot-hint]").textContent = state.time
+        ? `Durée estimée : ${durTxt} environ. Le créneau vous est réservé dès que la coiffeuse confirme votre demande.`
+        : `${slots.length} heure${slots.length > 1 ? "s" : ""} d'arrivée possible${slots.length > 1 ? "s" : ""} · durée estimée ${durTxt} environ.`;
+    };
+    sel.onchange = () => {
+      state.time = sel.value || null;
+      if (state.time) { track("book_date", "", true); $("[data-slot-error]").hidden = true; }
+      $("[data-to-step3]").disabled = !state.time;
+      hint(); refreshSummary();
+    };
+    hint();
     $("[data-to-step3]").disabled = !state.time;
     refreshSummary();
   }

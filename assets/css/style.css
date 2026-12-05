@@ -309,8 +309,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cal-note { margin: 0 0 1rem; max-width: 460px; padding: .75rem 1rem; border-radius: var(--radius-s); background: var(--gold-soft); border: 1.5px solid var(--gold); color: var(--ink); font-size: var(--step--1); line-height: 1.5; }
 .cal__status { margin-top: .6rem; font-size: var(--step--1); color: var(--ink-soft); min-height: 1.4em; }
 
-.slots__title { font-weight: 600; margin-bottom: .6rem; }
-.slots__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slots__field { max-width: 26rem; }
+.slots__field select { font-weight: 600; cursor: pointer; }
+.slots__field select:disabled { cursor: not-allowed; color: var(--ink-soft); }
+.slots__hint { margin-top: .5rem; font-size: var(--step--1); color: var(--ink-soft); }
 
 .meches-note { margin-top: .2rem; padding: .9rem 1rem; border-radius: var(--radius-s); background: var(--gold-soft); border: 1.5px solid var(--gold); color: var(--ink); line-height: 1.5; }
 .meches-note a { color: var(--fuchsia); font-weight: 700; }
