@@ -29,14 +29,14 @@ const CONFIG = {
   MAX_DAYS_AHEAD: 60,
   MIN_DURATION_MINUTES: 30,
   MAX_DURATION_MINUTES: 600,
-  OPEN_HOURS: {          // 0 = dimanche … 6 = samedi
-    0: ["09:00", "18:00"],
-    1: ["09:00", "18:00"],
-    2: ["09:00", "18:00"],
-    3: ["09:00", "18:00"],
-    4: ["09:00", "18:00"],
-    5: ["09:00", "18:00"],
-    6: ["09:00", "18:00"],
+  OPEN_HOURS: {          // 0 = dimanche … 6 = samedi : [première arrivée, dernière arrivée]
+    0: ["09:00", "20:00"],
+    1: ["09:00", "20:00"],
+    2: ["09:00", "20:00"],
+    3: ["09:00", "20:00"],
+    4: ["09:00", "20:00"],
+    5: ["09:00", "20:00"],
+    6: ["09:00", "20:00"],
   },
 
   FREE_CANCEL_HOURS: 72,
@@ -131,7 +131,8 @@ function book_(d) {
   const hours = CONFIG.OPEN_HOURS[dow];
   if (!hours) return { ok: false, error: "closed" };
   const startMin = toMin_(d.time), endMin = startMin + duration;
-  if (startMin < toMin_(hours[0]) || endMin > toMin_(hours[1])) return { ok: false, error: "closed" };
+  // Heure d'arrivée libre entre hours[0] et hours[1] ; la séance peut se terminer plus tard.
+  if (startMin < toMin_(hours[0]) || startMin > toMin_(hours[1])) return { ok: false, error: "closed" };
   if (start.getTime() - now.getTime() < CONFIG.MIN_NOTICE_HOURS * 3600000) return { ok: false, error: "too_soon" };
   if (start.getTime() - now.getTime() > (CONFIG.MAX_DAYS_AHEAD + 1) * 86400000) return { ok: false, error: "too_far" };
 

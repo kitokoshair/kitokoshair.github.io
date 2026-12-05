@@ -361,7 +361,9 @@
     const now = new Date();
     const earliest = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()) / 60000 + B.minNoticeHours * 60;
     const out = [];
-    for (let t = toMin(h.start); t + dur <= toMin(h.end); t += B.slotStepMinutes) {
+    // Heure d'arrivée libre entre start et lastArrival ; la séance peut finir plus tard.
+    // Un créneau est proposé si la durée estimée ne chevauche aucun rendez-vous confirmé.
+    for (let t = toMin(h.start); t <= toMin(h.lastArrival || h.end); t += B.slotStepMinutes) {
       const s = absMin(dateStr, t), e = s + dur;
       if (s < earliest) continue;
       if (busy.some((b) => b.s < e && b.e > s)) continue;
@@ -412,8 +414,9 @@
     const dur = duration();
     $("[data-slots-title]").textContent = `Heure d'arrivée le ${dateLong(ds)} (durée ${dur < 60 ? dur + " min" : Math.floor(dur / 60) + " h" + (dur % 60 ? " " + pad(dur % 60) : "")} environ)`;
     $("[data-slots]").replaceChildren(...slots.map((t) => {
-      const end = fromMin(toMin(t) + dur);
-      return chip("slot", t, hhFr(t), `fin vers ${hhFr(end)}`, () => { state.time = t; track("book_date", "", true); $("[data-slot-error]").hidden = true; $("[data-to-step3]").disabled = false; refreshSummary(); }, state.time === t);
+      const endMin = toMin(t) + dur;
+      const endTxt = `fin vers ${hhFr(fromMin(endMin % 1440))}${endMin >= 1440 ? " (lendemain)" : ""}`;
+      return chip("slot", t, hhFr(t), endTxt, () => { state.time = t; track("book_date", "", true); $("[data-slot-error]").hidden = true; $("[data-to-step3]").disabled = false; refreshSummary(); }, state.time === t);
     }));
     $("[data-to-step3]").disabled = !state.time;
     refreshSummary();

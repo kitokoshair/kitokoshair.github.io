@@ -25,22 +25,23 @@ window.KITOKO_CONFIG = {
   booking: {
     // Durée bloquée dans l'agenda pour une séance (en minutes) : 6 h
     defaultDurationMinutes: 360,
-    // Pas entre deux heures de début proposées (en minutes)
-    slotStepMinutes: 60,
+    // Pas entre deux heures d'arrivée proposées (en minutes)
+    slotStepMinutes: 30,
     // Délai minimum avant un rendez-vous (en heures)
     minNoticeHours: 12,
     // Jusqu'à combien de jours à l'avance on peut réserver
     maxDaysAhead: 60,
-    // Horaires d'ouverture par jour (0 = dimanche … 6 = samedi). null = fermé.
-    // Un rendez-vous doit COMMENCER et SE TERMINER dans ces horaires.
+    // Heures d'arrivée possibles par jour (0 = dimanche … 6 = samedi). null = fermé.
+    // La cliente choisit librement son heure d'arrivée entre start et lastArrival ;
+    // la durée estimée (6 h) est bloquée dans l'agenda à partir de cette heure, même si elle finit après.
     hours: {
-      0: { start: "09:00", end: "18:00" },
-      1: { start: "09:00", end: "18:00" },
-      2: { start: "09:00", end: "18:00" },
-      3: { start: "09:00", end: "18:00" },
-      4: { start: "09:00", end: "18:00" },
-      5: { start: "09:00", end: "18:00" },
-      6: { start: "09:00", end: "18:00" },
+      0: { start: "09:00", lastArrival: "20:00" },
+      1: { start: "09:00", lastArrival: "20:00" },
+      2: { start: "09:00", lastArrival: "20:00" },
+      3: { start: "09:00", lastArrival: "20:00" },
+      4: { start: "09:00", lastArrival: "20:00" },
+      5: { start: "09:00", lastArrival: "20:00" },
+      6: { start: "09:00", lastArrival: "20:00" },
     },
     // Supplément automatique pour un rendez-vous qui commence à partir de 17 h
     eveningSurcharge: { from: "17:00", amount: 10 },
