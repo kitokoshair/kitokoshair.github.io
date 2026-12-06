@@ -645,3 +645,56 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .price-card:hover { transform: none; }
   .hero__logo { transform: none; transition: none; }
 }
+
+/* ───────────── Avis clientes ───────────── */
+.avis { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: 2rem; align-items: start; }
+.avis__summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem 2rem; align-items: center; padding: 1.4rem 1.5rem; background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius-m); }
+.avis__score { text-align: center; }
+.avis__avg { font-family: var(--display); font-size: var(--step-4); font-weight: 600; line-height: 1; }
+.avis__avg small { font-size: var(--step-1); color: var(--ink-soft); }
+.avis__total { margin-top: .4rem; font-size: var(--step--1); color: var(--ink-soft); }
+.avis__dist { display: grid; gap: .35rem; font-size: var(--step--1); }
+.avis__dist div { display: grid; grid-template-columns: 2.2em 1fr 2em; align-items: center; gap: .6rem; color: var(--ink-soft); }
+.avis__dist i { display: block; height: 8px; border-radius: 99px; background: var(--mist); overflow: hidden; }
+.avis__dist i b { display: block; height: 100%; background: var(--gold); border-radius: 99px; }
+.avis__dist span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.avis__empty { grid-column: 1 / -1; color: var(--ink-soft); }
+.avis__cta { grid-column: 1 / -1; justify-self: start; display: none; }
+.avis__form { scroll-margin-top: 6rem; }
+.avis__loading { color: var(--ink-soft); }
+.stars { display: inline-flex; gap: 2px; color: #E8D6DF; vertical-align: middle; }
+.stars svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+.stars .on { color: var(--gold); }
+.avis__score .stars { font-size: 1.25rem; margin-top: .5rem; }
+.avis__list { display: grid; gap: .9rem; margin-top: 1.2rem; }
+.avis-card { padding: 1.1rem 1.2rem; background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius-s); }
+.avis-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
+.avis-card__name { font-weight: 700; }
+.avis-card__meta { font-size: var(--step--1); color: var(--ink-soft); margin-top: .25rem; }
+.avis-card p { margin-top: .55rem; line-height: 1.55; white-space: pre-line; }
+.avis__more { margin-top: 1rem; }
+.avis__form { display: grid; gap: 1rem; padding: 1.5rem; background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius-m); position: sticky; top: 6rem; }
+.avis__form h3 { font-family: var(--display); font-size: var(--step-1); }
+.avis__count { justify-self: end; }
+.avis__legal { font-size: .78rem; color: var(--ink-soft); line-height: 1.45; }
+.stars-input { border: 0; padding: 0; margin: 0; }
+.stars-input legend { font-weight: 600; margin-bottom: .35rem; }
+.stars-input__row { display: inline-flex; flex-direction: row-reverse; gap: .15rem; }
+.stars-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars-input label { cursor: pointer; color: #E8D6DF; padding: .1rem; border-radius: 8px; transition: color .12s, transform .12s; }
+.stars-input label svg { width: 2.1rem; height: 2.1rem; fill: currentColor; display: block; }
+.stars-input label:hover, .stars-input label:hover ~ label,
+.stars-input input:checked ~ label { color: var(--gold); }
+.stars-input label:hover { transform: scale(1.08); }
+.stars-input input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stars-input__label { font-size: var(--step--1); color: var(--ink-soft); margin-top: .2rem; min-height: 1.3em; }
+.avis__thanks { padding: 1.2rem; border-radius: var(--radius-s); background: var(--gold-soft); border: 1.5px solid var(--gold); line-height: 1.5; }
+.avis__thanks strong { display: block; font-family: var(--display); margin-bottom: .3rem; }
+@media (max-width: 900px) {
+  .avis { grid-template-columns: 1fr; }
+  .avis__cta { display: inline-flex; }
+  .avis__form { position: static; }
+}
+@media (max-width: 480px) {
+  .avis__summary { grid-template-columns: 1fr; }
+}

@@ -7,7 +7,8 @@
  *   • crée le rendez-vous dans l'agenda (en attente, puis confirmé) ;
  *   • envoie les e-mails à la cliente et à la coiffeuse ;
  *   • gère la confirmation, le refus et l'annulation (règle des 72 h) ;
- *   • alimente le tableau de bord de pilotage (voir Pilotage.gs).
+ *   • alimente le tableau de bord de pilotage (voir Pilotage.gs) ;
+ *   • gère les avis clientes et leur modération (voir Avis.gs).
  *
  *  Installation : voir README.md, étape 2.
  * ─────────────────────────────────────────────────────────────
@@ -56,17 +57,23 @@ function doGet(e) {
       case "decline":      return adminAction_(p, "decline");
       case "cancel":       return clientCancel_(p);
       case "pilotage":     return pilotagePage_(p);
+      case "reviews":      return json(listReviews_());
+      case "review_publish": return reviewAction_(p, "publish");
+      case "review_delete":  return reviewAction_(p, "delete");
       default:             return json({ ok: true, service: CONFIG.BUSINESS_NAME });
     }
   } catch (err) {
     console.error(err);
-    return p.action === "availability" ? json({ ok: false, error: "server" }) : page_("Une erreur est survenue", "<p>Réessayez dans quelques minutes.</p>");
+    return (p.action === "availability" || p.action === "reviews") ? json({ ok: false, error: "server" }) : page_("Une erreur est survenue", "<p>Réessayez dans quelques minutes.</p>");
   }
 }
 
 function doPost(e) {
   let data;
   try { data = JSON.parse(e.postData.contents); } catch (err) { return json({ ok: false, error: "bad_request" }); }
+  if (data.action === "review") {
+    try { return json(submitReview_(data)); } catch (err) { console.error(err); return json({ ok: false, error: "server" }); }
+  }
   if (data.action === "hit") {
     try { return json(recordHit_(data)); } catch (err) { console.error(err); return json({ ok: false }); }
   }

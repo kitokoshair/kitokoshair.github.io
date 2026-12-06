@@ -22,7 +22,7 @@
   <link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205c">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206a">
 </head>
 <body>
   <a class="skip" href="#reserver">Aller à la réservation</a>
@@ -36,6 +36,7 @@
       <nav class="nav" aria-label="Navigation principale">
         <a href="#tarifs">Tarifs</a>
         <a href="galerie.html">Galerie</a>
+        <a href="#avis">Avis</a>
         <a href="#acces">Accès</a>
         <a href="#infos">Avant de venir</a>
         <a href="#contact">Contact</a>
@@ -258,6 +259,44 @@
       </div>
     </section>
 
+    <!-- ───────────── Avis clientes ───────────── -->
+    <section class="section section--avis" id="avis" aria-labelledby="avis-title" data-avis>
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="avis-title">Avis clientes</h2>
+          <p>Vous êtes venue chez KITOKO's HAIR ? Donnez votre note de 1 à 5 étoiles et dites-nous ce que vous avez pensé de votre coiffure. Chaque avis est lu par la coiffeuse avant d'être publié.</p>
+        </div>
+        <div class="avis">
+          <div class="avis__col">
+            <div class="avis__summary" data-avis-summary aria-live="polite"><p class="avis__loading">Chargement des avis…</p></div>
+            <div class="avis__list" data-avis-list></div>
+            <button class="btn btn--ghost avis__more" type="button" data-avis-more hidden>Voir plus d'avis</button>
+          </div>
+          <form class="avis__form" id="avis-form" data-avis-form novalidate>
+            <h3>Laisser un avis</h3>
+            <fieldset class="stars-input">
+              <legend>Votre note <span aria-hidden="true">*</span></legend>
+              <div class="stars-input__row">
+                  <input type="radio" name="rating" id="rv-5" value="5" required><label for="rv-5" title="5 étoiles"><span class="visually-hidden">5 étoiles sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+                  <input type="radio" name="rating" id="rv-4" value="4"><label for="rv-4" title="4 étoiles"><span class="visually-hidden">4 étoiles sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+                  <input type="radio" name="rating" id="rv-3" value="3"><label for="rv-3" title="3 étoiles"><span class="visually-hidden">3 étoiles sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+                  <input type="radio" name="rating" id="rv-2" value="2"><label for="rv-2" title="2 étoiles"><span class="visually-hidden">2 étoiles sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+                  <input type="radio" name="rating" id="rv-1" value="1"><label for="rv-1" title="1 étoile"><span class="visually-hidden">1 étoile sur 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+              </div>
+              <p class="stars-input__label" data-avis-rating-label>Choisissez une note</p>
+            </fieldset>
+            <label class="field"><span>Prénom <span aria-hidden="true">*</span> <small>(affiché sur le site)</small></span><input name="name" maxlength="40" autocomplete="given-name" required></label>
+            <label class="field"><span>Prestation <small>(facultatif)</small></span><select name="service" data-avis-service><option value="">—</option></select></label>
+            <label class="field"><span>Votre commentaire <small>(facultatif)</small></span><textarea name="comment" rows="4" maxlength="600" placeholder="Accueil, résultat, tenue de la coiffure…"></textarea><small class="avis__count" data-avis-count>0 / 600</small></label>
+            <label class="field field--hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+            <p class="form-error" data-avis-error role="alert" hidden></p>
+            <button class="btn" type="submit">Envoyer mon avis</button>
+            <p class="avis__legal">Les avis sont vérifiés par la coiffeuse avant publication, puis affichés du plus récent au plus ancien, avec leur date. Seul votre prénom est publié.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────── Accès / plan ───────────── -->
     <section class="section section--acces" id="acces" aria-labelledby="acces-title" data-acces>
       <div class="wrap">
@@ -367,14 +406,15 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=20261205c"></script>
-  <script src="assets/js/stats.js?v=20261205c"></script>
-  <script src="assets/js/services.js?v=20261205c"></script>
-  <script src="assets/js/app.js?v=20261205c"></script>
-  <script src="assets/js/galerie-data.js?v=20261205c"></script>
-  <script src="assets/js/teaser.js?v=20261205c"></script>
+  <script src="assets/js/config.js?v=20261206a"></script>
+  <script src="assets/js/stats.js?v=20261206a"></script>
+  <script src="assets/js/services.js?v=20261206a"></script>
+  <script src="assets/js/app.js?v=20261206a"></script>
+  <script src="assets/js/galerie-data.js?v=20261206a"></script>
+  <script src="assets/js/teaser.js?v=20261206a"></script>
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="assets/js/acces.js?v=20261205c"></script>
-  <script src="assets/js/pwa.js?v=20261205c"></script>
+  <script src="assets/js/acces.js?v=20261206a"></script>
+  <script src="assets/js/avis.js?v=20261206a"></script>
+  <script src="assets/js/pwa.js?v=20261206a"></script>
 </body>
 </html>
