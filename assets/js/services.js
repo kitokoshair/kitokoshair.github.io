@@ -240,7 +240,12 @@ window.KITOKO_SERVICES = {
     },
     {
       id: "butterfly-locs", group: "locs", name: "Butterfly locs", sizes: true,
-      meches: 35,
+      sizeHints: { S: "50-65 tresses", M: "45-50 tresses", L: "30-45 tresses" },
+      hairNoScope: true, // la longueur conseillée est déjà dans le nom de chaque option
+      hair: [
+        { id: "incluses-5-6", label: "Mèches incluses 5 à 6 paquets (longueur épaule)", price: 25 },
+        { id: "incluses-7-8", label: "Mèches incluses 7 à 8 paquets (longueur dos)", price: 30 },
+      ],
       variantLabel: "Longueur",
       variants: [["epaule", "Épaule", 50], ["dos", "Dos", 60]],
     },
