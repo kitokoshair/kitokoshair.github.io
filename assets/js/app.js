@@ -317,7 +317,17 @@
       addons.forEach((o) => {
         const req = o.requires && opts.find((x) => x.id === o.requires);
         box.append(el("label", { class: "chip chip--addon", "data-addon": o.id, "data-requires": o.requires || "" },
-          el("input", { type: "checkbox", value: o.id, checked: state.hairAddons.has(o.id), onchange: (e) => { e.target.checked ? state.hairAddons.add(o.id) : state.hairAddons.delete(o.id); refreshSummary(); } }),
+          el("input", { type: "checkbox", value: o.id, checked: state.hairAddons.has(o.id), onchange: (e) => {
+            if (e.target.checked) {
+              // Un seul complément par groupe (ex. boho synthétique OU boho human hair)
+              if (o.addonGroup) addons.filter((x) => x.addonGroup === o.addonGroup && x.id !== o.id).forEach((x) => {
+                state.hairAddons.delete(x.id);
+                const other = document.querySelector(`[data-hairprice-chips] [data-addon="${x.id}"] input`); if (other) other.checked = false;
+              });
+              state.hairAddons.add(o.id);
+            } else state.hairAddons.delete(o.id);
+            refreshSummary();
+          } }),
           el("span", {}, `+ ${o.label}`, el("small", { text: `+${euro(o.price)}${req ? ` · avec « ${req.label} »` : ""}` }))));
       });
       syncAddons();

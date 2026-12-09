@@ -34,6 +34,7 @@ window.KITOKO_SERVICES = {
 
   groups: [
     { id: "tresses", label: "Tresses (Braids)" },
+    { id: "stylisees", label: "Braids stylisées & tresses tendances" },
     { id: "boucles", label: "Courtes & bouclées" },
     { id: "french", label: "French curly" },
     { id: "shuku", label: "Shuku with curls" },
@@ -86,7 +87,8 @@ window.KITOKO_SERVICES = {
       variants: [["epaule", "Épaule", 35], ["dos", "Dos", 40]],
     },
     {
-      id: "tyla", group: "tresses", name: "Tyla braids", sizes: false,
+      id: "tyla", group: "stylisees", name: "Tyla braids", sizes: false,
+      hairNone: "J'apporte mes mèches ou mon tissage",
       hair: [
         { id: "tissage", label: "Tissage inclus", price: 30 },
         { id: "human-8", label: "Mèches human hair incluses — taille 8 (200 g)", price: 35 },
@@ -99,13 +101,15 @@ window.KITOKO_SERVICES = {
       variants: [["unique", "Prix unique", 50]],
     },
     {
-      id: "jayda-wayda", group: "tresses", name: "Jayda Wayda braids", sizes: false,
+      id: "jayda-wayda", group: "stylisees", name: "Jayda Wayda braids", sizes: false,
+      hairNone: "J'apporte mes mèches ou mon tissage",
       hair: [{ id: "synthetique", label: "Mèche synthétique incluse (crochet)", price: 20 }, { id: "naturel", label: "Tissage naturel inclus (taille 10 à 14)", price: 55 }],
       variantLabel: "Formule",
       variants: [["unique", "Prix unique", 45]],
     },
     {
-      id: "tems", group: "tresses", name: "Tems braids", sizes: false,
+      id: "tems", group: "stylisees", name: "Tems braids", sizes: false,
+      hairNone: "J'apporte mon tissage",
       hair: [{ id: "tissage", label: "Mèches incluses (tissage)", price: 40 }],
       variantLabel: "Formule",
       variants: [["unique", "Prix unique", 50]],
@@ -170,7 +174,11 @@ window.KITOKO_SERVICES = {
     // ── Twists & vanilles ───────────────────────────────────
     {
       id: "vanilles", group: "twists", name: "Vanilles", sizes: true,
-      hair: [{ id: "incluses", label: "Mèches incluses", price: 15 }, { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15 }, { id: "boho-human", label: "Mèches boho human hair incluses", price: 35 }],
+      hair: [
+        { id: "incluses", label: "Mèches incluses (X-pression)", price: 15 },
+        { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15, addon: true, requires: "incluses", addonGroup: "boho" },
+        { id: "boho-human", label: "Mèches boho human hair incluses", price: 35, addon: true, requires: "incluses", addonGroup: "boho" },
+      ],
       variantLabel: "Longueur",
       variants: [["epaule", "Épaule", 35], ["mi-dos", "Mi-dos", 40], ["bas-dos", "Bas du dos", 45], ["bas-fesses", "Bas des fesses", 50]],
     },
@@ -211,7 +219,7 @@ window.KITOKO_SERVICES = {
     },
     {
       id: "passion-twist", group: "twists", name: "Passion twist", sizes: true,
-      meches: 25,
+      meches: 30,
       variantLabel: "Longueur",
       variants: [["epaule", "Épaule", 40], ["mi-dos", "Mi-dos", 45], ["bas-dos", "Bas du dos", 55]],
     },
@@ -269,6 +277,12 @@ window.KITOKO_SERVICES = {
       variants: [["simple", "Coiffure simple", 20], ["motif", "Coiffure avec motif", 30]],
     },
     {
+      id: "beaded-braids", group: "nattes", name: "Beaded braids", sizes: false,
+      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
+      variantLabel: "Longueur",
+      variants: [["epaule", "Épaule", 25], ["mi-dos", "Mi-dos", 30], ["bas-dos", "Bas du dos", 35], ["bas-fesses", "Bas des fesses", 40]],
+    },
+    {
       id: "stitch-braids", group: "nattes", name: "Stitch braids", sizes: false,
       hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
       variantLabel: "Nombre de tresses",
@@ -297,7 +311,8 @@ window.KITOKO_SERVICES = {
     },
 
     {
-      id: "half-braids", group: "tissage", name: "Half braids / Half sew-in", sizes: false,
+      id: "half-braids", group: "stylisees", name: "Half braids / Half sew-in", sizes: false,
+      hairNone: "J'apporte mon tissage",
       hair: [{ id: "tissage", label: "Tissage inclus", price: 35 }],
       variantLabel: "Formule",
       variants: [["unique", "Prix unique", 55]],
