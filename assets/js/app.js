@@ -141,7 +141,7 @@
         el("table", { class: "price-table" }, el("thead", {}, head), el("tbody", {}, rows)), note, book);
     }
     const head = f.sizes
-      ? el("tr", {}, el("th", { scope: "col", text: f.variantLabel }), ...CAT.sizes.map((s) => el("th", { scope: "col", text: `Taille ${s.label}` })))
+      ? el("tr", {}, el("th", { scope: "col", text: f.variantLabel }), ...CAT.sizes.map((s) => el("th", { scope: "col" }, `Taille ${s.label}`, f.sizeHints?.[s.id] ? el("small", { class: "price-table__hint", text: f.sizeHints[s.id] }) : null)))
       : el("tr", {}, el("th", { scope: "col", text: f.variantLabel }), el("th", { scope: "col", text: "Prix" }));
     const rows = f.variants.map(([, label, price, from]) =>
       f.sizes
@@ -278,7 +278,10 @@
     }
     const sField = $("[data-size-field]"); const sChips = $("[data-size-chips]"); sChips.replaceChildren();
     sField.hidden = !(f && f.sizes);
-    if (f && f.sizes) CAT.sizes.forEach((s) => sChips.append(chip("size", s.id, s.label, s.extra ? `+${euro(s.extra)}` : "sans supplément", () => { state.size = s.id; refreshSummary(); })));
+    if (f && f.sizes) CAT.sizes.forEach((s) => {
+      const hint = [s.extra ? `+${euro(s.extra)}` : "sans supplément", f.sizeHints?.[s.id]].filter(Boolean).join(" · ");
+      sChips.append(chip("size", s.id, s.label, hint, () => { state.size = s.id; refreshSummary(); }));
+    });
 
     // Précision sur la prestation (durée, produits inclus…)
     const fNote = $("[data-family-note]");

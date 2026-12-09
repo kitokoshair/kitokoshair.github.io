@@ -703,3 +703,4 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip--addon span::before { content: ""; display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em; border: 2px solid currentColor; border-radius: 4px; font-size: .9em; line-height: 1; }
 .chip--addon input:checked + span::before { content: "✓"; background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 800; }
 .chip--addon.is-disabled { opacity: .45; cursor: not-allowed; }
+.price-table__hint { display: block; font-weight: 500; font-size: .7rem; line-height: 1.25; color: var(--ink-soft); white-space: normal; }
