@@ -111,7 +111,9 @@
     if (!list.length || f.hairColumns) return null;
     const many = f.variants.length > 1 || f.sizes;
     const items = list.flatMap((o) => {
-      if (typeof o.price === "number") return [`${o.label} : +${euro(o.price)}${many ? " (toutes longueurs" + (f.sizes ? " et tailles)" : ")") : ""}`];
+      if (o.addon) { const req = list.find((x) => x.id === o.requires); return [`+ ${o.label} : +${euro(o.price)}${req ? ` (en plus des « ${req.label} »)` : ""}`]; }
+      const allOf = f.variantLabel === "Longueur" ? "toutes longueurs" : "toutes formules";
+      if (typeof o.price === "number") return [`${o.label} : +${euro(o.price)}${many ? ` (${allOf}` + (f.sizes ? " et tailles)" : ")") : ""}`];
       // Prix selon la longueur / le modèle : regrouper par montant
       const byPrice = new Map();
       for (const [vid, label] of f.variants) if (typeof o.price[vid] === "number") byPrice.set(o.price[vid], [...(byPrice.get(o.price[vid]) || []), label]);
@@ -155,12 +157,17 @@
   }
 
   /* ───────── Réservation : état ───────── */
-  const state = { family: null, variant: null, size: null, hair: "sans", extras: new Set(), date: null, time: null };
+  const state = { family: null, variant: null, size: null, hair: "sans", hairAddons: new Set(), extras: new Set(), date: null, time: null };
   const busyCache = new Map(); // "YYYY-MM" -> [{s, e}] en minutes absolues
 
   const currentFamily = () => familyById(state.family);
   const currentVariant = () => currentFamily()?.variants.find((v) => v[0] === state.variant);
   const duration = () => currentFamily()?.duration || B.defaultDurationMinutes;
+
+  // Options de mèches : une option principale (boutons) + des compléments cumulables (cases à cocher)
+  const hairMain = (f, vid) => hairOptions(f, vid).filter((o) => !o.addon);
+  const hairAddonsAvail = (f, vid) => hairOptions(f, vid).filter((o) => o.addon && (!o.requires || o.requires === state.hair));
+  const hairAddonsSel = () => hairAddonsAvail(currentFamily(), state.variant).filter((o) => state.hairAddons.has(o.id));
 
   function pricing() {
     const f = currentFamily(); const v = currentVariant();
@@ -170,8 +177,9 @@
     let total = v[2];
     lines.push([`${f.name} — ${v[1]}${f.sizes ? `, taille ${state.size}` : ""}`, v[2]]);
     if (f.sizes) { const s = sizeById(state.size); total += s.extra; lines.push([`Taille ${s.label}`, s.extra]); }
-    const hair = hairOptions(f, state.variant).find((o) => o.id === state.hair);
+    const hair = hairMain(f, state.variant).find((o) => o.id === state.hair);
     if (hair) { total += hair.price; lines.push([hair.label, hair.price]); }
+    for (const a of hairAddonsSel()) { total += a.price; lines.push([a.label, a.price]); }
     for (const x of CAT.extras) if (state.extras.has(x.id)) { total += x.price; lines.push([x.label, x.price]); }
     if (state.time && B.eveningSurcharge && toMin(state.time) >= toMin(B.eveningSurcharge.from)) {
       total += B.eveningSurcharge.amount; lines.push([`Rendez-vous après ${hhFr(B.eveningSurcharge.from)}`, B.eveningSurcharge.amount]);
@@ -191,8 +199,8 @@
     const totalTxt = p ? (p.from ? "dès " : "") + euro(p.total) : "—";
     $("[data-total]").textContent = totalTxt;
     $("[data-sum-service]").textContent = serviceLabel();
-    const hairSel = hairOptions(currentFamily(), state.variant).find((o) => o.id === state.hair);
-    const ex = [...(hairSel ? [hairSel.label] : []), ...CAT.extras.filter((x) => state.extras.has(x.id)).map((x) => x.label)];
+    const hairSel = hairMain(currentFamily(), state.variant).find((o) => o.id === state.hair);
+    const ex = [...(hairSel ? [hairSel.label] : []), ...hairAddonsSel().map((a) => a.label), ...CAT.extras.filter((x) => state.extras.has(x.id)).map((x) => x.label)];
     $("[data-sum-extras]").textContent = ex.length ? ex.join(", ") : "Aucun";
     $("[data-sum-date]").textContent = state.date && state.time ? `${dateLong(state.date)}, ${hhFr(state.time)}` : state.date ? dateLong(state.date) : "—";
     $("[data-sum-total]").textContent = totalTxt;
@@ -254,7 +262,7 @@
   function setFamily(id) {
     state.family = id || null; state.variant = null; state.size = null;
     const f = currentFamily();
-    state.hair = f?.hairDefault || "sans";
+    state.hair = f?.hairDefault || "sans"; state.hairAddons.clear();
     if (f) track("book_start", f.id, true);
     $("[data-family-select]").value = id || "";
     const vChips = $("[data-variant-chips]"); vChips.replaceChildren();
@@ -292,7 +300,9 @@
   // sinon l'ancienne question « j'apporte / fournies » à l'étape 3 (coiffures seulement)
   function renderHair() {
     const f = currentFamily();
-    const opts = hairOptions(f, state.variant);
+    const all = hairOptions(f, state.variant);
+    const opts = all.filter((o) => !o.addon);
+    const addons = all.filter((o) => o.addon);
     // garder le choix (ou l'option par défaut) tant qu'aucune longueur n'est choisie
     if (state.hair !== "sans" && opts.length && !opts.some((o) => o.id === state.hair)) state.hair = "sans";
     const field = $("[data-hairprice-field]"); const box = $("[data-hairprice-chips]");
@@ -303,10 +313,28 @@
     field.hidden = !opts.length;
     if (opts.length) {
       box.append(chip("hairPrice", "sans", hairNoneLabel(f), f.hairColumns ? "prix de base" : "sans supplément", () => { state.hair = "sans"; refreshSummary(); }, state.hair === "sans"));
-      opts.forEach((o) => box.append(chip("hairPrice", o.id, o.label, `+${euro(o.price)}`, () => { state.hair = o.id; refreshSummary(); }, state.hair === o.id)));
+      opts.forEach((o) => box.append(chip("hairPrice", o.id, o.label, `+${euro(o.price)}`, () => { state.hair = o.id; syncAddons(); refreshSummary(); }, state.hair === o.id)));
+      addons.forEach((o) => {
+        const req = o.requires && opts.find((x) => x.id === o.requires);
+        box.append(el("label", { class: "chip chip--addon", "data-addon": o.id, "data-requires": o.requires || "" },
+          el("input", { type: "checkbox", value: o.id, checked: state.hairAddons.has(o.id), onchange: (e) => { e.target.checked ? state.hairAddons.add(o.id) : state.hairAddons.delete(o.id); refreshSummary(); } }),
+          el("span", {}, `+ ${o.label}`, el("small", { text: `+${euro(o.price)}${req ? ` · avec « ${req.label} »` : ""}` }))));
+      });
+      syncAddons();
     }
     const hairField = $("[data-hair-field]");
     if (hairField) hairField.hidden = !!(f && (f.noHair || groupById(f.group)?.noHair || hairList(f).length && opts.length));
+  }
+
+  // Les compléments (ex. mèches bohème) ne sont possibles qu'avec l'option requise
+  function syncAddons() {
+    document.querySelectorAll("[data-hairprice-chips] [data-addon]").forEach((lab) => {
+      const req = lab.dataset.requires;
+      const ok = !req || req === state.hair;
+      const input = lab.querySelector("input");
+      input.disabled = !ok; lab.classList.toggle("is-disabled", !ok);
+      if (!ok) { input.checked = false; state.hairAddons.delete(lab.dataset.addon); }
+    });
   }
 
   function chip(name, value, label, hint, onPick, checked = false) {
@@ -515,8 +543,9 @@
     const f = currentFamily();
     const opts = hairOptions(f, state.variant);
     if (opts.length) {
-      const o = opts.find((x) => x.id === state.hair);
-      return o ? `${o.label} (+${euro(o.price)})` : hairNoneLabel(f);
+      const o = opts.find((x) => x.id === state.hair && !x.addon);
+      const adds = hairAddonsSel().map((a) => `${a.label} (+${euro(a.price)})`);
+      return o ? [`${o.label} (+${euro(o.price)})`, ...adds].join(" + ") : hairNoneLabel(f);
     }
     return $("[data-hair-field]")?.hidden ? "Sans objet" : fd.get("hairSupply");
   }

@@ -13,6 +13,7 @@
  *    note         : petite précision affichée sous la prestation
  *
  *    meches       : supplément « mèches incluses » en € (même prix pour toutes les longueurs et tailles)
+ *    hair[].addon : option cumulable (case à cocher) ; requires = option de mèches qu'il faut avoir choisie
  *    hair         : plusieurs choix de mèches : [{ id, label, price }] ;
  *                   price peut dépendre de la longueur : { epaule: 15, dos: 20 }
  *                   (sans meches ni hair : question « j'apporte / fournies » comme avant)
@@ -28,7 +29,7 @@ window.KITOKO_SERVICES = {
   sizes: [
     { id: "S", label: "S", extra: 10 },
     { id: "M", label: "M", extra: 5 },
-    { id: "L", label: "L", extra: 0 },
+    { id: "L", label: "L", extra: 3 },
   ],
 
   groups: [
@@ -143,7 +144,7 @@ window.KITOKO_SERVICES = {
     },
     {
       id: "shuku-curls", group: "shuku", name: "Shuku with curls", sizes: false,
-      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5 }],
+      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
       variantLabel: "Formule",
       variants: [["unique", "Prix unique", 40]],
     },
@@ -258,7 +259,7 @@ window.KITOKO_SERVICES = {
     // ── Nattes collées ──────────────────────────────────────
     {
       id: "nattes-rajout", group: "nattes", name: "Nattes collées avec rajout", sizes: true,
-      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5 }],
+      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
       variantLabel: "Longueur",
       variants: [["epaule", "Épaule", 20], ["mi-dos", "Mi-dos", 25], ["bas-dos", "Bas du dos", 30], ["bas-fesses", "Bas des fesses", 35]],
     },
@@ -268,10 +269,16 @@ window.KITOKO_SERVICES = {
       variants: [["simple", "Coiffure simple", 20], ["motif", "Coiffure avec motif", 30]],
     },
     {
-      id: "cornrows", group: "nattes", name: "Cornrows", sizes: false,
-      meches: 10,
-      variantLabel: "Formule",
-      variants: [["unique", "Prix unique", 30]],
+      id: "stitch-braids", group: "nattes", name: "Stitch braids", sizes: false,
+      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
+      variantLabel: "Nombre de tresses",
+      variants: [["6-tresses", "6 tresses", 25], ["8-tresses", "8 tresses", 30]],
+    },
+    {
+      id: "cornrows", group: "nattes", name: "Cornrows", sizes: true,
+      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
+      variantLabel: "Longueur",
+      variants: [["epaule", "Épaule", 25], ["mi-dos", "Mi-dos", 30], ["bas-dos", "Bas du dos", 35]],
     },
 
     // ── Tissage ─────────────────────────────────────────────

@@ -6,7 +6,7 @@
  * options  : suppléments cochés d'avance quand on réserve depuis la photo (ex. ["boheme"])
  * Après avoir remplacé des photos, augmenter KITOKO_GALLERY_VERSION pour vider le cache.
  */
-window.KITOKO_GALLERY_VERSION = "10";
+window.KITOKO_GALLERY_VERSION = "11";
 window.KITOKO_GALLERY = [
   {"id": "knotless-braids", "title": "Knotless braids", "family": "knotless", "group": "tresses", "keywords": "sans noeud box braids", "w": 293, "h": 520},
   {"id": "boho-braids", "title": "Boho braids", "family": "boho-braids", "group": "tresses", "keywords": "bohème boho boucles knotless", "w": 516, "h": 520},
@@ -19,7 +19,7 @@ window.KITOKO_GALLERY = [
   {"id": "tems-braids", "title": "Tems braids", "family": "tems", "group": "tresses", "keywords": "", "w": 460, "h": 520},
   {"id": "layer-dolly-braids", "title": "Layer dolly braids", "family": "layer-dolly", "group": "tresses", "keywords": "", "w": 422, "h": 520},
   {"id": "patewo", "title": "Patewo", "family": "patewo", "group": "tresses", "keywords": "", "w": 372, "h": 520},
-  {"id": "stitch-braids", "title": "Stitch braids", "family": "nattes-rajout", "group": "nattes", "keywords": "stick nattes collées rajout", "w": 520, "h": 353},
+  {"id": "stitch-braids", "title": "Stitch braids", "family": "stitch-braids", "group": "nattes", "keywords": "stick braids nattes collées rajout", "w": 520, "h": 353},
   {"id": "french-curly", "title": "French curly", "family": "french-curly", "group": "french", "keywords": "bouclé curls", "w": 339, "h": 520},
   {"id": "shuku-with-curls", "title": "Shuku with curls", "family": "shuku-curls", "group": "shuku", "keywords": "chignon bouclé", "w": 520, "h": 348},
   {"id": "boho-short-lemonade-braids", "title": "Boho short lemonade braids", "family": "short-lemonade", "group": "boucles", "keywords": "limonade courte", "w": 381, "h": 520},
@@ -40,8 +40,8 @@ window.KITOKO_GALLERY = [
   {"id": "sisterlocks", "title": "Sisterlocks", "family": "vrais-locs", "group": "locs", "keywords": "vrais locs resserrage", "w": 520, "h": 351},
   {"id": "medium-locs", "title": "Medium locs", "family": "vrais-locs", "group": "locs", "keywords": "vrais locs resserrage", "w": 385, "h": 520},
   {"id": "resserrage-de-locs", "title": "Resserrage de locs", "family": "vrais-locs", "group": "locs", "keywords": "vrais locs entretien", "w": 520, "h": 383},
-  {"id": "nattes-collees-avec-rajout", "title": "Nattes collées avec rajout", "family": "nattes-rajout", "group": "nattes", "keywords": "cornrows", "w": 403, "h": 520},
-  {"id": "cornrows", "title": "Cornrows", "family": "nattes-rajout", "group": "nattes", "keywords": "nattes collées rajout", "w": 520, "h": 335},
+  {"id": "beaded-braids", "title": "Beaded braids", "family": "nattes-rajout", "group": "nattes", "keywords": "nattes collées rajout perles beads", "w": 375, "h": 520},
+  {"id": "cornrows", "title": "Cornrows", "family": "cornrows", "group": "nattes", "keywords": "nattes collées rajout", "w": 520, "h": 335},
   {"id": "nattes-collees-avec-cheveux-naturels", "title": "Nattes collées avec cheveux naturels", "family": "nattes-sans", "group": "nattes-naturels", "keywords": "nattes collées naturels sans rajout cornrows", "w": 454, "h": 520},
   {"id": "tissage-ferme-avec-closure", "title": "Tissage fermé avec closure", "family": "tissage", "group": "tissage", "keywords": "perruque lace closure", "w": 410, "h": 520},
   {"id": "tissage-ouvert", "title": "Tissage ouvert", "family": "tissage", "group": "tissage", "keywords": "", "w": 399, "h": 520},
