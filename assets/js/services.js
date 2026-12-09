@@ -277,7 +277,7 @@ window.KITOKO_SERVICES = {
       variants: [["simple", "Coiffure simple", 20], ["motif", "Coiffure avec motif", 30]],
     },
     {
-      id: "beaded-braids", group: "nattes", name: "Beaded braids", sizes: false,
+      id: "beaded-braids", group: "nattes", name: "Beaded braids", sizes: true,
       hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
       variantLabel: "Longueur",
       variants: [["epaule", "Épaule", 25], ["mi-dos", "Mi-dos", 30], ["bas-dos", "Bas du dos", 35], ["bas-fesses", "Bas des fesses", 40]],
