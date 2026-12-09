@@ -251,7 +251,7 @@ window.KITOKO_SERVICES = {
     },
     {
       id: "invisible-locs", group: "locs", name: "Invisible locs", sizes: false,
-      hair: [{ id: "marley-twist", label: "Mèches Marley twist incluses", price: 25 }, { id: "xpression", label: "Mèches X-pression incluses", price: 15 }],
+      hair: [{ id: "marley-twist", label: "Mèches Marley twist incluses (5 à 6 paquets)", price: 30 }, { id: "xpression", label: "Mèches X-pression incluses", price: 15 }],
       variantLabel: "Formule",
       variants: [["unique", "Toutes tailles (S, M, L)", 50]],
     },
