@@ -109,7 +109,7 @@
   function hairNote(f) {
     const list = hairList(f);
     if (!list.length || f.hairColumns) return null;
-    const many = f.variants.length > 1 || f.sizes;
+    const many = (f.variants.length > 1 || f.sizes) && !f.hairNoScope;
     const items = list.flatMap((o) => {
       if (o.addon) { const req = list.find((x) => x.id === o.requires); return [`+ ${o.label} : +${euro(o.price)}${req ? ` (en plus des « ${req.label} »)` : ""}`]; }
       const allOf = f.variantLabel === "Longueur" ? "toutes longueurs" : "toutes formules";

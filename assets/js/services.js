@@ -229,11 +229,12 @@ window.KITOKO_SERVICES = {
     {
       id: "soft-locs", group: "locs", name: "Soft locs", sizes: true,
       sizeHints: { S: "60-70 tresses", M: "45-55 tresses", L: "25-40 tresses" },
+      hairNoScope: true, // la longueur conseillée est déjà dans le nom de chaque option
       hair: [
-        { id: "incluses-5-6", label: "Mèches incluses (5 à 6 paquets)", price: { "mi-dos": 25 } },
-        { id: "incluses-7-8", label: "Mèches incluses (7 à 8 paquets)", price: { dos: 30 } },
-        { id: "incluses-9-10", label: "Mèches incluses (9 à 10 paquets)", price: { "bas-fesses": 45 } },
-        { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15 }, { id: "boho-human", label: "Mèches boho human hair incluses", price: 35 }],
+        { id: "incluses-5-6", label: "Mèches incluses 5 à 6 paquets (longueur mi-dos)", price: 25 },
+        { id: "incluses-7-8", label: "Mèches incluses 7 à 8 paquets (longueur dos)", price: 30 },
+        { id: "incluses-9-10", label: "Mèches incluses 9 à 10 paquets (longueur fesses)", price: 45 },
+      ],
       variantLabel: "Longueur",
       variants: [["mi-dos", "Mi-dos", 45], ["dos", "Dos", 55], ["bas-fesses", "Bas des fesses", 65]],
     },
