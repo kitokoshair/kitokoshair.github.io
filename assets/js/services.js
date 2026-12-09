@@ -181,14 +181,15 @@ window.KITOKO_SERVICES = {
     },
     {
       id: "marley", group: "twists", name: "Marley twist", sizes: false,
-      meches: 35,
+      hair: [{ id: "7-8-paquets", label: "Mèches incluses (7 à 8 paquets)", price: 55 }, { id: "9-10-paquets", label: "Mèches incluses (9 à 10 paquets)", price: 65 }],
       variantLabel: "Longueur",
-      variants: [["epaule", "Épaule", 40], ["dos", "Dos", 45], ["bas-fesses", "Bas des fesses", 55]],
+      variants: [["epaule", "Épaule", 45], ["dos", "Dos", 50], ["bas-fesses", "Bas des fesses", 60]],
     },
     {
-      id: "twist-naturels", group: "twists", name: "Twist sur cheveux naturels", sizes: false,
-      variantLabel: "Formule",
-      variants: [["unique", "Cheveux naturels", 20]],
+      id: "twist-naturels", group: "twists", name: "Twist / Vanille sur cheveux naturels", sizes: false, noHair: true,
+      note: "Sans rajout, sur vos cheveux",
+      variantLabel: "Cheveux",
+      variants: [["volumineux", "Cheveux volumineux", 30], ["moins-volumineux", "Cheveux moins volumineux", 25]],
     },
     {
       id: "twist-meches", group: "twists", name: "Twist avec mèches", sizes: false,
@@ -202,16 +203,16 @@ window.KITOKO_SERVICES = {
       variants: [["unique", "Prix unique", 35]],
     },
     {
-      id: "twist-simple", group: "twists", name: "Twist simple", sizes: false,
+      id: "twist-simple", group: "twists", name: "Mini twist avec mèches", sizes: false,
       hair: [{ id: "standard", label: "Mèches standard incluses", price: 30 }, { id: "naturelles", label: "Mèches naturelles humaines incluses", price: 60 }],
       variantLabel: "Longueur",
-      variants: [["epaule", "Épaule (taille unique)", 35]],
+      variants: [["mi-dos", "Mi-dos (longueur unique)", 45]],
     },
     {
       id: "passion-twist", group: "twists", name: "Passion twist", sizes: true,
       meches: 25,
       variantLabel: "Longueur",
-      variants: [["epaule", "Épaule", 35], ["mi-dos", "Mi-dos", 40], ["bas-dos", "Bas du dos", 45]],
+      variants: [["epaule", "Épaule", 40], ["mi-dos", "Mi-dos", 45], ["bas-dos", "Bas du dos", 55]],
     },
 
     // ── Locs ─────────────────────────────────────────────────

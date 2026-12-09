@@ -6,7 +6,7 @@
  * options  : suppléments cochés d'avance quand on réserve depuis la photo (ex. ["boheme"])
  * Après avoir remplacé des photos, augmenter KITOKO_GALLERY_VERSION pour vider le cache.
  */
-window.KITOKO_GALLERY_VERSION = "9";
+window.KITOKO_GALLERY_VERSION = "10";
 window.KITOKO_GALLERY = [
   {"id": "knotless-braids", "title": "Knotless braids", "family": "knotless", "group": "tresses", "keywords": "sans noeud box braids", "w": 293, "h": 520},
   {"id": "boho-braids", "title": "Boho braids", "family": "boho-braids", "group": "tresses", "keywords": "bohème boho boucles knotless", "w": 516, "h": 520},
@@ -28,10 +28,11 @@ window.KITOKO_GALLERY = [
   {"id": "short-french-curl-braids", "title": "Short French curl braids", "family": "short-french-curls", "group": "boucles", "keywords": "bouclé courte curls", "w": 368, "h": 520},
   {"id": "bantu-knots", "title": "Bantu knots", "family": "bantu-knots", "group": "boucles", "keywords": "chignons", "w": 318, "h": 520},
   {"id": "vanilles", "title": "Vanilles", "family": "vanilles", "group": "twists", "keywords": "twist", "w": 357, "h": 520},
-  {"id": "twist-simple", "title": "Twist simple", "family": "twist-simple", "group": "twists", "keywords": "twists naturels mèches humaines", "w": 344, "h": 520},
+  {"id": "twist-simple", "title": "Mini twist avec mèches", "family": "twist-simple", "group": "twists", "keywords": "mini twist mèches mi-dos twists", "w": 403, "h": 520},
+  {"id": "twist-vanille-cheveux-naturels", "title": "Twist / vanille sur cheveux naturels", "family": "twist-naturels", "group": "twists", "keywords": "cheveux naturels sans rajout mini twist vanilles", "w": 482, "h": 520},
   {"id": "fulani-twist-homme", "title": "Fulani twist homme", "family": "homme", "group": "homme", "keywords": "garçon fulani twist nattes", "w": 479, "h": 475},
   {"id": "marley-twist", "title": "Marley twist", "family": "marley", "group": "twists", "keywords": "", "w": 300, "h": 520},
-  {"id": "passion-twist", "title": "Passion twist", "family": "passion-twist", "group": "twists", "keywords": "", "w": 478, "h": 520},
+  {"id": "passion-twist", "title": "Passion twist", "family": "passion-twist", "group": "twists", "keywords": "", "w": 483, "h": 520},
   {"id": "butterfly-locs", "title": "Butterfly locs", "family": "butterfly-locs", "group": "locs", "keywords": "", "w": 450, "h": 520},
   {"id": "invisible-locs", "title": "Invisible locs", "family": "invisible-locs", "group": "locs", "keywords": "", "w": 452, "h": 520},
   {"id": "soft-locs", "title": "Soft locs", "family": "soft-locs", "group": "locs", "keywords": "faux locs soft", "w": 414, "h": 520},

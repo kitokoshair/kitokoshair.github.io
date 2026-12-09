@@ -306,7 +306,7 @@
       opts.forEach((o) => box.append(chip("hairPrice", o.id, o.label, `+${euro(o.price)}`, () => { state.hair = o.id; refreshSummary(); }, state.hair === o.id)));
     }
     const hairField = $("[data-hair-field]");
-    if (hairField) hairField.hidden = !!(f && (groupById(f.group)?.noHair || hairList(f).length && opts.length));
+    if (hairField) hairField.hidden = !!(f && (f.noHair || groupById(f.group)?.noHair || hairList(f).length && opts.length));
   }
 
   function chip(name, value, label, hint, onPick, checked = false) {
