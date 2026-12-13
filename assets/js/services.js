@@ -115,7 +115,7 @@ window.KITOKO_SERVICES = {
       id: "layer-dolly", group: "tresses", name: "Layer dolly braids", sizes: false,
       meches: 30,
       variantLabel: "Formule",
-      variants: [["unique", "Prix unique", 45]],
+      variants: [["unique", "Prix unique", 50]],
     },
     {
       id: "patewo", group: "tresses", name: "Patewo", sizes: false,
@@ -169,7 +169,7 @@ window.KITOKO_SERVICES = {
       variants: [["naturels", "Sur cheveux naturels", 20], ["rajout", "Avec rajout", 30], ["ponytail", "En mode ponytail", 40]],
     },
     {
-      id: "short-lemonade", group: "tresses", name: "Boho short lemonade braids", sizes: false,
+      id: "short-lemonade", group: "tresses", name: "Boho short lemonade braids", sizes: true,
       hair: [{ id: "incluses", label: "Mèches incluses", price: 15 }, { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15 }, { id: "boho-human", label: "Mèches boho human hair incluses", price: 35 }],
       variantLabel: "Longueur",
       variants: [["epaule", "Épaule", 35], ["mi-dos", "Mi-dos", 40], ["bas-dos", "Bas du dos", 55], ["bas-fesses", "Bas des fesses", 65]],
