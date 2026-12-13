@@ -24,6 +24,7 @@
  *
  *  group.noHair = true : pas de question « mèches » (soins, ongles)
  *  extra.only / extra.except : groupes où le supplément est proposé
+ *  extra.exceptFamilies       : prestations où il n'est pas proposé
  */
 window.KITOKO_SERVICES = {
   // Suppléments de taille (ajoutés au prix de la longueur)
@@ -39,6 +40,8 @@ window.KITOKO_SERVICES = {
     { id: "boucles", label: "Courtes & bouclées" },
     { id: "french", label: "French curly" },
     { id: "shuku", label: "Shuku with curls" },
+    { id: "shuku-braids", label: "Shuku braids" },
+    { id: "suki", label: "Suki ya maboko" },
     { id: "twists", label: "Twists & vanilles" },
     { id: "locs", label: "Locs" },
     { id: "nattes", label: "Nattes collées (avec rajout)" },
@@ -68,18 +71,12 @@ window.KITOKO_SERVICES = {
       id: "fulani-braids", group: "tresses", name: "Fulani braids", sizes: true,
       hair: [{ id: "incluses", label: "Mèches incluses", price: 15 }, { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15 }, { id: "boho-human", label: "Mèches boho human hair incluses", price: 35 }],
       variantLabel: "Longueur",
-      variants: [["epaule", "Épaule", 30], ["mi-dos", "Mi-dos", 35], ["bas-dos", "Bas du dos", 40], ["bas-fesses", "Bas des fesses", 55]],
+      variants: [["epaule", "Épaule", 30], ["mi-dos", "Mi-dos", 40], ["bas-dos", "Bas du dos", 50], ["bas-fesses", "Bas des fesses", 60]],
     },
     {
       id: "lemonade", group: "tresses", name: "Lemonade braids", sizes: true,
       variantLabel: "Formule",
       variants: [["sans-meche", "Sans mèche", 40], ["meche-incluse", "Mèches incluses", 55]],
-    },
-    {
-      id: "two-steps", group: "tresses", name: "Two steps braids", sizes: true,
-      hair: [{ id: "incluses", label: "Mèches incluses", price: 15 }, { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15 }, { id: "boho-human", label: "Mèches boho human hair incluses", price: 35 }],
-      variantLabel: "Longueur",
-      variants: [["epaule", "Épaule", 35], ["dos", "Dos", 40]],
     },
     {
       id: "miracle-braids", group: "tresses", name: "Miracle braids", sizes: true,
@@ -146,6 +143,31 @@ window.KITOKO_SERVICES = {
       meches: 30,
       variantLabel: "Formule",
       variants: [["unique", "Prix unique", 40]],
+    },
+    {
+      id: "shuku-bun", group: "shuku-braids", name: "Shuku bun", sizes: false,
+      variantLabel: "Formule",
+      variants: [["unique", "Prix unique", 45]],
+    },
+    {
+      id: "shuku-sewin", group: "shuku-braids", name: "Shuku sew-in", sizes: false,
+      variantLabel: "Formule",
+      variants: [["unique", "Prix unique", 55]],
+    },
+    {
+      id: "shuku-ponytail", group: "shuku-braids", name: "Shuku ponytail", sizes: true,
+      variantLabel: "Longueur",
+      variants: [["epaule", "Épaule", 35], ["dos", "Dos", 40]],
+    },
+    {
+      id: "shuku-french-curly", group: "shuku-braids", name: "Shuku French curly", sizes: false,
+      variantLabel: "Formule",
+      variants: [["unique", "Prix unique", 45]],
+    },
+    {
+      id: "suki-ya-maboko", group: "suki", name: "Suki ya maboko", sizes: true,
+      variantLabel: "Formule",
+      variants: [["naturels", "Sur cheveux naturels", 20], ["rajout", "Avec rajout", 30], ["ponytail", "En mode ponytail", 40]],
     },
     {
       id: "shuku-curls", group: "shuku", name: "Shuku with curls", sizes: false,
@@ -452,8 +474,9 @@ window.KITOKO_SERVICES = {
 
   // Suppléments à cocher
   extras: [
-    { id: "koroba", label: "Koroba braids", price: 10, except: ["soins", "nails"] },
-    { id: "boheme", label: "Version bohème", price: 5, except: ["soins", "nails"] },
+    { id: "koroba", label: "Version Koroba braids", price: 10, except: ["soins", "nails"] },
+    // Pas de « version bohème » pour les coiffures qui sont déjà boho
+    { id: "boheme", label: "Version bohème", price: 5, except: ["soins", "nails"], exceptFamilies: ["boho-braids", "short-lemonade"] },
     { id: "perles", label: "Pose des perles", price: 5, except: ["soins", "nails"] },
     { id: "coiffage-locs", label: "Coiffage des locks", price: 10, except: ["soins", "nails"] },
     { id: "shampoing", label: "Shampoing", price: 10, hint: "Si vous ne venez pas les cheveux propres", except: ["nails"] },

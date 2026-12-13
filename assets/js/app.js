@@ -50,7 +50,7 @@
     .map((o) => ({ ...o, price: typeof o.price === "object" ? o.price[vid] : o.price }))
     .filter((o) => typeof o.price === "number");
   const hairNoneLabel = (f) => f?.hairNone || (f?.group === "tissage" ? "J'apporte mon tissage" : "J'apporte mes mèches");
-  const extraFits = (x, groupId) => !groupId || (x.only ? x.only.includes(groupId) : !(x.except || []).includes(groupId));
+  const extraFits = (x, f) => !f || (!(x.exceptFamilies || []).includes(f.id) && (x.only ? x.only.includes(f.group) : !(x.except || []).includes(f.group)));
 
   /* ───────── Infos de contact ───────── */
   function fillBusiness() {
@@ -289,7 +289,7 @@
 
     // Suppléments adaptés à la prestation (pas de perles sur des ongles…)
     for (const x of CAT.extras) {
-      const fits = extraFits(x, f?.group);
+      const fits = extraFits(x, f);
       const box = $(`[data-extra="${x.id}"]`);
       if (box) box.hidden = !fits;
       if (!fits) { state.extras.delete(x.id); if (box) box.querySelector("input").checked = false; }
