@@ -39,7 +39,6 @@ window.KITOKO_SERVICES = {
     { id: "stylisees", label: "Braids stylisées & tresses tendances" },
     { id: "boucles", label: "Courtes & bouclées" },
     { id: "french", label: "French curly" },
-    { id: "shuku", label: "Shuku with curls" },
     { id: "shuku-braids", label: "Shuku braids" },
     { id: "suki", label: "Suki ya maboko" },
     { id: "twists", label: "Twists & vanilles" },
@@ -147,7 +146,7 @@ window.KITOKO_SERVICES = {
     {
       id: "shuku-bun", group: "shuku-braids", name: "Shuku bun", sizes: false,
       variantLabel: "Formule",
-      variants: [["unique", "Prix unique", 45]],
+      variants: [["unique", "Prix unique", 40]],
     },
     {
       id: "shuku-sewin", group: "shuku-braids", name: "Shuku sew-in", sizes: false,
@@ -170,16 +169,10 @@ window.KITOKO_SERVICES = {
       variants: [["naturels", "Sur cheveux naturels", 20], ["rajout", "Avec rajout", 30], ["ponytail", "En mode ponytail", 40]],
     },
     {
-      id: "shuku-curls", group: "shuku", name: "Shuku with curls", sizes: false,
-      hair: [{ id: "incluses", label: "Mèches incluses", price: 10 }, { id: "boheme", label: "Mèches bohème incluses", price: 5, addon: true, requires: "incluses" }],
-      variantLabel: "Formule",
-      variants: [["unique", "Prix unique", 40]],
-    },
-    {
-      id: "short-lemonade", group: "boucles", name: "Boho short lemonade braids", sizes: false,
+      id: "short-lemonade", group: "tresses", name: "Boho short lemonade braids", sizes: false,
       hair: [{ id: "incluses", label: "Mèches incluses", price: 15 }, { id: "boho-synth", label: "Mèches boho synthétiques incluses", price: 15 }, { id: "boho-human", label: "Mèches boho human hair incluses", price: 35 }],
-      variantLabel: "Formule",
-      variants: [["unique", "Prix unique", 45]],
+      variantLabel: "Longueur",
+      variants: [["epaule", "Épaule", 35], ["mi-dos", "Mi-dos", 40], ["bas-dos", "Bas du dos", 55], ["bas-fesses", "Bas des fesses", 65]],
     },
     {
       id: "short-bob", group: "boucles", name: "Short bob braids", sizes: false,
