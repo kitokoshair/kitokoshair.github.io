@@ -6,7 +6,7 @@
  * options  : suppléments cochés d'avance quand on réserve depuis la photo (ex. ["boheme"])
  * Après avoir remplacé des photos, augmenter KITOKO_GALLERY_VERSION pour vider le cache.
  */
-window.KITOKO_GALLERY_VERSION = "14";
+window.KITOKO_GALLERY_VERSION = "15";
 window.KITOKO_GALLERY = [
   {"id": "knotless-braids", "title": "Knotless braids", "family": "knotless", "group": "tresses", "keywords": "sans noeud box braids", "w": 293, "h": 520},
   {"id": "boho-braids", "title": "Boho braids", "family": "boho-braids", "group": "tresses", "keywords": "bohème boho boucles knotless", "w": 516, "h": 520},
@@ -26,6 +26,12 @@ window.KITOKO_GALLERY = [
   {"id": "shuku-french-curly", "title": "Shuku French curly", "family": "shuku-french-curly", "group": "shuku-braids", "keywords": "shuku french curly boucles", "w": 338, "h": 520},
   {"id": "suki-ya-maboko", "title": "Suki ya maboko", "family": "suki-ya-maboko", "group": "suki", "keywords": "suki ya maboko nattes cheveux naturels", "w": 684, "h": 520},
   {"id": "boho-short-lemonade-braids", "title": "Boho short lemonade braids", "family": "short-lemonade", "group": "tresses", "keywords": "limonade courte", "w": 381, "h": 520},
+  {"id": "loose-braids", "title": "Loose braids", "family": "loose-braids", "group": "tresses", "keywords": "loose braids longues", "w": 390, "h": 520},
+  {"id": "sza-braids", "title": "SZA braids", "family": "sza-braids", "group": "tresses", "keywords": "sza perles franges", "w": 452, "h": 520},
+  {"id": "raindrop-braids", "title": "Raindrop braids", "family": "raindrop-braids", "group": "tresses", "keywords": "raindrop perles transparentes", "w": 473, "h": 520},
+  {"id": "criss-cross-rubber-band-braids", "title": "Criss-cross rubber band braids", "family": "criss-cross", "group": "tresses", "keywords": "criss cross élastiques", "w": 474, "h": 520},
+  {"id": "bubble-braids", "title": "Bubble braids", "family": "bubble-braids", "group": "tresses", "keywords": "bubble perles marley", "w": 307, "h": 520},
+  {"id": "fulani-flip-over-twists", "title": "Fulani flip-over twists", "family": "fulani-flip-over", "group": "tresses", "keywords": "fulani flip over twists", "w": 578, "h": 520},
   {"id": "short-bob-braids", "title": "Short bob braids", "family": "short-bob", "group": "boucles", "keywords": "carré court", "w": 458, "h": 520},
   {"id": "mermaid-braids", "title": "Mermaid braids", "family": "mermaid", "group": "boucles", "keywords": "sirène bouclé", "w": 373, "h": 520},
   {"id": "short-french-curl-braids", "title": "Short French curl braids", "family": "short-french-curls", "group": "boucles", "keywords": "bouclé courte curls", "w": 368, "h": 520},
@@ -45,6 +51,10 @@ window.KITOKO_GALLERY = [
   {"id": "resserrage-de-locs", "title": "Resserrage de locs", "family": "vrais-locs", "group": "locs", "keywords": "vrais locs entretien", "w": 520, "h": 383},
   {"id": "beaded-braids", "title": "Beaded braids", "family": "beaded-braids", "group": "nattes", "keywords": "nattes collées rajout perles beads", "w": 375, "h": 520},
   {"id": "cornrows", "title": "Cornrows", "family": "cornrows", "group": "nattes", "keywords": "nattes collées rajout", "w": 520, "h": 335},
+  {"id": "tribal-braids", "title": "Tribal braids", "family": "tribal-braids", "group": "nattes", "keywords": "tribal perles nattes", "w": 382, "h": 520},
+  {"id": "two-stitch-braids-motifs", "title": "Two stitch braids (avec motifs)", "family": "two-stitch-motifs", "group": "nattes", "keywords": "two stitch deux nattes motifs", "w": 621, "h": 520},
+  {"id": "two-stitch-braids", "title": "Two stitch braids (sans motif)", "family": "two-stitch", "group": "nattes", "keywords": "two stitch deux nattes", "w": 617, "h": 520},
+  {"id": "zig-zag-cornrows", "title": "Zig zag cornrows", "family": "zigzag-cornrows", "group": "nattes", "keywords": "zigzag cornrows nattes", "w": 464, "h": 520},
   {"id": "nattes-collees-avec-cheveux-naturels", "title": "Nattes collées avec cheveux naturels", "family": "nattes-sans", "group": "nattes-naturels", "keywords": "nattes collées naturels sans rajout cornrows", "w": 454, "h": 520},
   {"id": "tissage-ferme-avec-closure", "title": "Tissage fermé avec closure", "family": "tissage", "group": "tissage", "keywords": "perruque lace closure", "w": 410, "h": 520},
   {"id": "tissage-ouvert", "title": "Tissage ouvert", "family": "tissage", "group": "tissage", "keywords": "", "w": 399, "h": 520},
