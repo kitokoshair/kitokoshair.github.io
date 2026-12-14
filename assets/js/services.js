@@ -388,15 +388,18 @@ window.KITOKO_SERVICES = {
     {
       id: "tissage", group: "tissage", name: "Tissage", sizes: false,
       hair: [
-        { id: "premium-boucle-lace", label: "Human hair premium bouclé + lace (taille 14)", price: { ferme: 75 } },
-        { id: "premium-lisse", label: "Human hair lisse premium (taille 14)", price: { ferme: 60 } },
-        { id: "wave-12-16", label: "Human hair premium bouclé wave (taille 12 à 16)", price: { ouvert: 65 } },
-        { id: "wave-16-20", label: "Human hair premium bouclé wave (taille 16 à 20)", price: { ouvert: 80 } },
-        { id: "lisse-12-16", label: "Tissage standard lisse (taille 12 à 16)", price: { ouvert: 50 } },
-        { id: "lisse-16-20", label: "Tissage standard lisse (taille 16 à 20)", price: { ouvert: 70 } },
+        { id: "premium-boucle-lace", label: "Human hair premium bouclé + lace (taille 14)", price: { ferme: 75, "ferme-colle": 75 } },
+        { id: "premium-lisse", label: "Human hair lisse premium (taille 14)", price: { ferme: 60, "ferme-colle": 60 } },
+        { id: "wave-12-16", label: "Human hair premium bouclé wave (taille 12 à 16)", price: { ouvert: 65, "ouvert-colle": 65 } },
+        { id: "wave-16-20", label: "Human hair premium bouclé wave (taille 16 à 20)", price: { ouvert: 80, "ouvert-colle": 80 } },
+        { id: "lisse-12-16", label: "Tissage standard lisse (taille 12 à 16)", price: { ouvert: 50, "ouvert-colle": 50 } },
+        { id: "lisse-16-20", label: "Tissage standard lisse (taille 16 à 20)", price: { ouvert: 70, "ouvert-colle": 70 } },
       ],
       variantLabel: "Formule",
-      variants: [["ferme", "Fermé", 45], ["ouvert", "Ouvert", 40]],
+      variants: [
+        ["ferme", "Sans colle · Fermé", 45], ["ouvert", "Sans colle · Ouvert", 40],
+        ["ferme-colle", "Avec colle · Fermé", 40], ["ouvert-colle", "Avec colle · Ouvert", 35],
+      ],
     },
 
     {
